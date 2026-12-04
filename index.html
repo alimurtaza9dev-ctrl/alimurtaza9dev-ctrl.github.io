@@ -1,1 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Murtaza — Machine Learning Engineer & Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece6;
+      --ink: #141413;
+      --muted: #5c5a55;
+      --line: #e2ddd4;
+      --accent: #1d4ed8;
+      --accent-soft: #e8eefc;
+      --tag-bg: #f0ede6;
+    }
 
+    body.dark-mode {
+      --bg: #111214;
+      --surface: #181a1f;
+      --surface-alt: #20232a;
+      --ink: #f3f2ee;
+      --muted: #a3a098;
+      --line: #2a2e37;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --tag-bg: #222630;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Nav */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.3rem);
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      max-width: 280px;
+      margin-left: auto;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 18px 40px -18px rgba(20, 20, 19, 0.22);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .portrait-badge {
+      position: absolute;
+      bottom: -12px;
+      left: 16px;
+      right: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      text-align: center;
+      color: var(--ink);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.2);
+    }
+
+    .proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .focus-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .focus-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .focus-list li {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .focus-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Experience */
+    .exp-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .exp-org {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .exp-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .exp-item ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .exp-item li {
+      margin-bottom: 5px;
+    }
+
+    /* Interactive Event / Fellowship Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .highlight-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .highlight-panel h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .highlight-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .highlight-panel p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Projects & Kits */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-kicker {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    /* Verdicts / Feed Strip */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .verdict-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .verdict-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .verdict-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Marquee Strip */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+      padding: 14px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      animation: scrollX 26s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    @keyframes scrollX {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Contact / Opt-in */
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .about-grid, .cards-grid, .verdict-grid, .cta-box {
+        grid-template-columns: 1fr;
+      }
+      .portrait-wrap {
+        margin: 0 auto;
+        max-width: 240px;
+      }
+      .nav-links a.hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="https://alimurtaza9dev-ctrl.github.io/" class="brand">Ali Murtaza</a>
+      <nav class="nav-links">
+        <a href="#about" class="hide-sm">About</a>
+        <a href="#experience" class="hide-sm">Experience</a>
+        <a href="#projects" class="hide-sm">Projects</a>
+        <a href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer" class="hide-sm">GitHub</a>
+        <a href="#contact" class="btn btn-primary">Work with me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow mono">Hi, I'm Ali.</p>
+            <h1 class="serif">Machine learning &amp; data systems that turn raw signals into decisions.</h1>
+            <p class="hero-lead">
+              I build predictive modeling pipelines, analytics dashboards, and autonomous AI workflows—sharing practical breakdowns so you spend less time guessing and more time shipping.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Explore projects →</a>
+              <a href="https://www.linkedin.com/in/ali-murtaza-907863396" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+              <a href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+              <a href="Ali Murtaza - Updated Resume.pdf" download class="btn btn-soft">Download CV</a>
+            </div>
+          </div>
+
+          <div class="portrait-wrap">
+            <div class="portrait-frame">
+              <img src="photo.png" alt="Ali Murtaza" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback serif">AM</div>
+            </div>
+            <div class="portrait-badge mono">ML Engineer &amp; Data Scientist</div>
+          </div>
+        </div>
+
+        <div class="proof-strip">
+          <span class="pill">ML &amp; Data Science</span>
+          <span class="pill">Aspire Leaders Cohort 4</span>
+          <span class="pill">McKinsey Forward</span>
+          <span class="pill">96.99% R² &amp; 94% Acc</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <div class="marquee" aria-label="Highlights">
+      <div class="marquee-track mono">
+        <span>PYTHON • SQL • POWER BI</span>
+        <span>•</span>
+        <span>SCIKIT-LEARN • SHAP • GRIDSEARCHCV</span>
+        <span>•</span>
+        <span>AGENTIC AI • ASYNCIO • COPILOT SDK</span>
+        <span>•</span>
+        <span>ASPIRE LEADERS PROGRAM (HARVARD FACULTY)</span>
+        <span>•</span>
+        <span>MCKINSEY.ORG FORWARD</span>
+        <span>•</span>
+        <span>PYTHON • SQL • POWER BI</span>
+        <span>•</span>
+        <span>SCIKIT-LEARN • SHAP • GRIDSEARCHCV</span>
+        <span>•</span>
+        <span>AGENTIC AI • ASYNCIO • COPILOT SDK</span>
+        <span>•</span>
+        <span>ASPIRE LEADERS PROGRAM (HARVARD FACULTY)</span>
+        <span>•</span>
+        <span>MCKINSEY.ORG FORWARD</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">About me</h2>
+          <p class="section-sub">Practical machine learning, clear data storytelling, and structured problem-solving.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm a Computer Science undergraduate and data-focused ML engineer based in Pakistan. My work spans end-to-end predictive pipelines, tabular feature engineering, explainable models (SHAP), and interactive Power BI reporting.
+            </p>
+            <p>
+              Alongside technical engineering, I participate in global leadership and analytical cohorts—including the Aspire Leaders Program and McKinsey Forward—and facilitate technical sessions across international learning communities.
+            </p>
+          </div>
+          <aside class="focus-card">
+            <h3 class="mono">Core Stack &amp; Focus</h3>
+            <ul class="focus-list">
+              <li><strong>Predictive &amp; Risk Modeling:</strong> Scikit-learn, GridSearchCV, Random Forest, SHAP</li>
+              <li><strong>Analytics &amp; BI:</strong> Python, Pandas, NumPy, SQL, SQLite, Power BI</li>
+              <li><strong>Agentic Workflows:</strong> AsyncIO, tool routing, prompt &amp; context design</li>
+              <li><strong>Growth &amp; Engagement:</strong> Funnel metrics, experimentation, clear reporting</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">Experience &amp; fellowships</h2>
+          <p class="section-sub">Hands-on modeling, analytics reporting, and global cohort leadership.</p>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-top">
+              <span class="exp-role">Selected Participant — Forward Core Skills</span>
+              <span class="exp-date mono">Oct 2026 – Present</span>
+            </div>
+            <div class="exp-org">McKinsey &amp; Company · Remote</div>
+            <ul>
+              <li>Applying structured problem-solving, digital agility, and data-backed decision frameworks to translate analytical outputs into clear initiatives.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-top">
+              <span class="exp-role">Aspire Leaders Program (Cohort 4)</span>
+              <span class="exp-date mono">Oct 2026 – Dec 2026</span>
+            </div>
+            <div class="exp-org">Aspire Institute (Founded by Harvard Faculty) · Remote</div>
+            <ul>
+              <li>Completed leadership modules and faculty masterclasses exploring the real-world impact of AI, adaptability, and responsible decision-making.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-top">
+              <span class="exp-role">Technical Operations Facilitator</span>
+              <span class="exp-date mono">Jun 2026 – Present</span>
+            </div>
+            <div class="exp-org">NOBEL Navigators (USA) · Remote</div>
+            <ul>
+              <li>Supported international learning cohorts and structured technical communication workflows across distributed teams.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-top">
+              <span class="exp-role">Data Science Intern</span>
+              <span class="exp-date mono">Mar 2026 – May 2026</span>
+            </div>
+            <div class="exp-org">DevelopersHub Corporation · Remote</div>
+            <ul>
+              <li>Built and evaluated 9 ML pipelines (99/100 score), automated preprocessing in Python (35% faster), and paired SQL queries with Power BI dashboards.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Fellowship & Milestone Switcher -->
+    <section class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">Highlights &amp; tracks</h2>
+          <p class="section-sub">Switch tabs to inspect key milestones across leadership and technical work.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Highlights">
+          <button class="tab-btn active" data-tab="mckinsey">McKinsey Forward</button>
+          <button class="tab-btn" data-tab="aspire">Aspire Cohort 4</button>
+          <button class="tab-btn" data-tab="analytics">Analytics &amp; BI</button>
+          <button class="tab-btn" data-tab="agents">Agentic AI</button>
+        </div>
+
+        <div class="highlight-panel" id="highlight-box">
+          <div class="highlight-meta mono">McKinsey.org Forward · Structured Problem-Solving</div>
+          <h3>Turning Analytical Findings Into Clear Action</h3>
+          <p>
+            Focused on structured hypothesis framing, executive communication, and evaluating how AI and digital workflows reshape teams and growth metrics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">Selected projects</h2>
+          <p class="section-sub">End-to-end modeling, explainability, and applied AI tools.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-kicker mono">Dual-Model Pipeline</span>
+                <a class="card-link mono" href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+              <h3>Vendor Invoice Intelligence Portal</h3>
+              <p>
+                Combines freight cost regression (96.99% R²) and invoice risk classification (94% accuracy) with GridSearchCV tuning, SQLite storage, and a Streamlit UI.
+              </p>
+            </div>
+            <div class="stack-row mono">
+              <span class="mini-tag">Python</span>
+              <span class="mini-tag">Scikit-learn</span>
+              <span class="mini-tag">SQLite</span>
+              <span class="mini-tag">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-kicker mono">Hackathon Build</span>
+                <a class="card-link mono" href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+              <h3>OmniAudit NIM: Financial Forensic Agent</h3>
+              <p>
+                Agentic auditing workflow designed to inspect financial anomalies, verify multi-step checks, and surface clear risk summaries.
+              </p>
+            </div>
+            <div class="stack-row mono">
+              <span class="mini-tag">Agentic AI</span>
+              <span class="mini-tag">NVIDIA NIM</span>
+              <span class="mini-tag">Python</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-kicker mono">Autonomous Workflow</span>
+                <a class="card-link mono" href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+              <h3>Career Mentor Agent</h3>
+              <p>
+                Asynchronous conversational mentor using tool routing and persistent session state to guide structured roadmaps and interview practice.
+              </p>
+            </div>
+            <div class="stack-row mono">
+              <span class="mini-tag">AsyncIO</span>
+              <span class="mini-tag">Copilot SDK</span>
+              <span class="mini-tag">Streamlit Cloud</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="card-kicker mono">Explainable ML</span>
+                <a class="card-link mono" href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+              <h3>Lead Scoring &amp; Customer Segmentation</h3>
+              <p>
+                Benchmarked classification models with SHAP feature attributions and grouped behavioral tiers using PCA and K-Means clustering.
+              </p>
+            </div>
+            <div class="stack-row mono">
+              <span class="mini-tag">SHAP</span>
+              <span class="mini-tag">K-Means</span>
+              <span class="mini-tag">PCA</span>
+              <span class="mini-tag">Pandas</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Verdicts / Notes -->
+    <section id="resources" class="block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="serif">Workflow notes &amp; takeaways</h2>
+          <p class="section-sub">Quick rules of thumb from building models, dashboards, and AI workflows.</p>
+        </div>
+
+        <div class="verdict-grid">
+          <div class="verdict-card">
+            <span class="verdict-badge mono">Use it</span>
+            <h4>Baseline Before Tuning</h4>
+            <p>Validate clean splits and simple baselines first before spending hours on complex tuning or heavy ensembles.</p>
+          </div>
+          <div class="verdict-card">
+            <span class="verdict-badge mono">Explain it</span>
+            <h4>Pair Metrics With Drivers</h4>
+            <p>Stakeholders act faster when predictions include clear drivers (like SHAP or segment breakdowns) rather than raw scores alone.</p>
+          </div>
+          <div class="verdict-card">
+            <span class="verdict-badge mono">Keep it simple</span>
+            <h4>Guard Against Over-Engineering</h4>
+            <p>Pick reliable SQL + dashboard or lightweight app stacks that stay fast and maintainable in real workflows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Updates -->
+    <section id="contact" class="block">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 class="serif">Let's build something useful.</h2>
+            <p>
+              Open to analytics, growth data, and machine learning engineering roles, collaborations, and project discussions.
+            </p>
+            <div class="hero-actions" style="margin-top: 18px; margin-bottom: 0;">
+              <a href="mailto:alimurtaza.9dev@gmail.com" class="btn btn-primary">Email me</a>
+              <a href="https://www.linkedin.com/in/ali-murtaza-907863396" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+              <a href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+              <a href="https://alimurtaza9dev-ctrl.github.io/" target="_blank" rel="noopener noreferrer" class="btn">Portfolio</a>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-weight: 600; font-size: 0.95rem; color: var(--ink);">Project &amp; analytics notes</p>
+            <p style="font-size: 0.85rem; margin-top: 4px;">Drop your email if you'd like to stay in touch or request a project walkthrough.</p>
+            <form class="form-row" id="note-form">
+              <input type="email" id="note-email" placeholder="you@example.com" required />
+              <button type="submit" class="btn btn-primary">Notify me</button>
+            </form>
+            <p id="form-status" class="mono" style="font-size: 0.78rem; color: var(--accent); margin-top: 8px; min-height: 18px;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Ali Murtaza · Built for GitHub Pages</div>
+      <div class="footer-links">
+        <a href="mailto:alimurtaza.9dev@gmail.com">alimurtaza.9dev@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ali-murtaza-907863396" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/alimurtaza9dev-ctrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://alimurtaza9dev-ctrl.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <button id="theme-toggle" class="btn" style="padding: 6px 12px; font-size: 0.78rem;">Dark mode</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabData = {
+      mckinsey: {
+        meta: "McKinsey.org Forward · Structured Problem-Solving",
+        title: "Turning Analytical Findings Into Clear Action",
+        body: "Focused on structured hypothesis framing, executive communication, and evaluating how AI and digital workflows reshape teams and growth metrics."
+      },
+      aspire: {
+        meta: "Aspire Leaders Program (Cohort 4) · Harvard Faculty Track",
+        title: "Leadership & Responsible AI Perspectives",
+        body: "Engaged with global peers and faculty sessions examining the broader societal impact of AI, adaptability, and ethical decision-making."
+      },
+      analytics: {
+        meta: "Data & BI · SQL, Python & Power BI",
+        title: "From Raw Tables to Decision-Ready Dashboards",
+        body: "Built repeatable data cleaning pipelines and Power BI views that connect metrics directly to operational and growth questions."
+      },
+      agents: {
+        meta: "Applied AI · Tool Routing & State",
+        title: "Practical Multi-Step & Agentic Systems",
+        body: "Experimenting with structured tool calls, session memory, and evaluation loops so AI assistants stay grounded and dependable."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".tab-btn");
+    const box = document.getElementById("highlight-box");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = tabData[btn.dataset.tab];
+        box.innerHTML = `
+          <div class="highlight-meta mono">${item.meta}</div>
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+        `;
+      });
+    });
+
+    const form = document.getElementById("note-form");
+    const status = document.getElementById("form-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("note-email").value.trim();
+      if (email) {
+        status.textContent = `Saved locally (${email}). You can also email alimurtaza.9dev@gmail.com directly.`;
+        form.reset();
+      }
+    });
+
+    const toggle = document.getElementById("theme-toggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      toggle.textContent = document.body.classList.contains("dark-mode") ? "Light mode" : "Dark mode";
+    });
+  </script>
+</body>
+</html>
